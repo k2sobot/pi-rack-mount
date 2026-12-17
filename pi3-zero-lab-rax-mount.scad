@@ -30,7 +30,9 @@ hole_pair  = 31.5;   // vertical spacing of the pair
 // ---------- tray ----------
 // The plate hangs out past the body like the Pi 4 sample:
 // body narrower than the panel, ears sit over the rails.
-body_w  = 140;      // tray body width (plate is 253)
+// Sample proportions: the body hugs the boards (walls 3mm out,
+// ~3mm clearance) and the plate stands well past it.
+body_w  = 111;      // tray body width (plate is 253, ears ~71 a side)
 body_x0 = (plate_w - body_w)/2;
 depth   = 110;
 floor_t = 2.5;
@@ -47,11 +49,11 @@ inset      = 3.5;   // board hole inset from board edge
 // Pi 3B/B+: 85.6 x 56.5 mm; LAN corner at low x (LAN on the
 // left viewed from the front), power corner likewise low x.
 pi3_wd = 56.5;  pi3_dp = 85.6;
-pi3_x  = 75;    pi3_y  = 16;
+pi3_x  = 77;    pi3_y  = 16;
 
 // Pi Zero: 65 x 30 mm, microUSB + miniHDMI on one 30 edge
 pz_wd = 30;  pz_dp = 65;
-pz_x  = 149; pz_y  = 15;
+pz_x  = 146; pz_y  = 15;
 
 module box(x0,x1, y0,y1, z0,z1) translate([x0,y0,z0]) cube([x1-x0, y1-y0, z1-z0]);
 
@@ -113,11 +115,9 @@ module mount(){
         box(pi3_x+2, pi3_x+pi3_wd-2, pi3_y+40, pi3_y+pi3_dp-4, -1, floor_t+1);
         // access window under the Zero
         box(pz_x+6, pz_x+pz_wd-6, pz_y+8, pz_y+pz_dp-6, -1, floor_t+1);
-        // cable-tie slots, spare right end of the body
-        slot(168, 30, 4, 12);
-        slot(168, 75, 4, 12);
-        slot(188, 30, 4, 12);
-        slot(188, 75, 4, 12);
+        // cable-tie slots in the gap between the boards
+        slot(139.5, 25, 4, 12);
+        slot(139.5, 70, 4, 12);
     }
 }
 
