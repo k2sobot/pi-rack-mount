@@ -28,6 +28,10 @@ hole_in_x  = 8.0;    // from left/right plate edge
 hole_pair  = 31.5;   // vertical spacing of the pair
 
 // ---------- tray ----------
+// The plate hangs out past the body like the Pi 4 sample:
+// body narrower than the panel, ears sit over the rails.
+body_w  = 140;      // tray body width (plate is 253)
+body_x0 = (plate_w - body_w)/2;
 depth   = 110;
 floor_t = 2.5;
 wall_t  = 3;
@@ -43,11 +47,11 @@ inset      = 3.5;   // board hole inset from board edge
 // Pi 3B/B+: 85.6 x 56.5 mm; LAN corner at low x (LAN on the
 // left viewed from the front), power corner likewise low x.
 pi3_wd = 56.5;  pi3_dp = 85.6;
-pi3_x  = 40;    pi3_y  = 16;
+pi3_x  = 75;    pi3_y  = 16;
 
 // Pi Zero: 65 x 30 mm, microUSB + miniHDMI on one 30 edge
 pz_wd = 30;  pz_dp = 65;
-pz_x  = 115; pz_y  = 15;
+pz_x  = 149; pz_y  = 15;
 
 module box(x0,x1, y0,y1, z0,z1) translate([x0,y0,z0]) cube([x1-x0, y1-y0, z1-z0]);
 
@@ -90,10 +94,10 @@ module mount(){
     difference(){
         union(){
             plate();                                        // blank plate face
-            box(0, plate_w, 1.0, depth, 0, floor_t);       // floor, bonded into the plate
-            box(0, wall_t, 1.0, depth, 0, wall_h);          // left wall
-            box(plate_w-wall_t, plate_w, 1.0, depth, 0, wall_h); // right wall
-            box(0, plate_w, depth-3, depth, 0, rear_lip_h);  // rear lip
+            box(body_x0, body_x0+body_w, 1.0, depth, 0, floor_t);        // floor, bonded into the plate
+            box(body_x0, body_x0+wall_t, 1.0, depth, 0, wall_h);          // left wall
+            box(body_x0+body_w-wall_t, body_x0+body_w, 1.0, depth, 0, wall_h); // right wall
+            box(body_x0, body_x0+body_w, depth-3, depth, 0, rear_lip_h);  // rear lip
             board_standoffs(pi3_x, pi3_y, pi3_wd, pi3_dp);
             board_standoffs(pz_x,  pz_y,  pz_wd,  pz_dp);
         }
@@ -109,11 +113,11 @@ module mount(){
         box(pi3_x+2, pi3_x+pi3_wd-2, pi3_y+40, pi3_y+pi3_dp-4, -1, floor_t+1);
         // access window under the Zero
         box(pz_x+6, pz_x+pz_wd-6, pz_y+8, pz_y+pz_dp-6, -1, floor_t+1);
-        // cable-tie slots, spare right area
-        slot(190, 30, 4, 12);
-        slot(190, 75, 4, 12);
-        slot(224, 30, 4, 12);
-        slot(224, 75, 4, 12);
+        // cable-tie slots, spare right end of the body
+        slot(168, 30, 4, 12);
+        slot(168, 75, 4, 12);
+        slot(188, 30, 4, 12);
+        slot(188, 75, 4, 12);
     }
 }
 
